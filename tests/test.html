@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pengujian Armada</title>
+<h1>Hasil pengujian</h1>
+<ol id="hasil"></ol>
+<script src="../js/kendaraan.js"></script>
+<script src="../js/servis.js"></script>
+<script src="../js/jadwal.js"></script>
+<script>
+function uji(nama, fn) {
+  const li = document.createElement('li');
+  try {
+    const [harapan, aktual] = fn().map(x => JSON.stringify(x));
+    li.textContent = `${harapan === aktual ? 'LULUS' : 'GAGAL'}: ${nama} | harapan ${harapan} | aktual ${aktual}`;
+  } catch (e) { li.textContent = `GAGAL: ${nama} | ${e.message}`; }
+  document.getElementById('hasil').append(li);
+}
+function siapkan() {
+  const data = { kendaraan: [], servis: [] };
+  const k = tambahKendaraan(data, { plat: 'w 1 a', nama: 'Uji', km: 1000 });
+  return { data, k };
+}
+function servisSelesai(data, k, tanggal, km) {
+  const s = mulaiServis(data, { kendaraanId: k.id, tanggal, keluhan: 'Ganti oli' });
+  selesaikanServis(data, s.id, { tanggalSelesai: tanggal, km });
+}
+uji('Status kendaraan mengikuti proses servis', () => {
+  const { data, k } = siapkan();
+  const s = mulaiServis(data, { kendaraanId: k.id, tanggal: '2026-01-10', keluhan: 'Rem' });
+  const saatServis = k.status;
+  selesaikanServis(data, s.id, { tanggalSelesai: '2026-01-11', km: 1100 });
+  return [['Sedang Servis', 'Tersedia'], [saatServis, k.status]];
+});
+uji('Jadwal berikutnya dihitung dari data servis', () => {
+  const { data, k } = siapkan();
+  servisSelesai(data, k, '2026-01-10', 2000);
+  const j = daftarJadwal(data, '2026-01-10', 14)[0];
+  return [['2026-04-10', 7000], [j.tanggal, j.km]];
+});
+uji('Riwayat servis tidak terhapus saat data diperbarui', () => {
+  const { data, k } = siapkan();
+  servisSelesai(data, k, '2026-01-10', 2000);
+  servisSelesai(data, k, '2026-02-10', 3000);
+  ubahKendaraan(data, k.id, { nama: 'Uji Baru', km: 3500 });
+  return [2, data.servis.length];
+});
+</script>
