@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armada: Kendaraan dan Servis</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>Armada</h1><p>Pengelolaan kendaraan dan servis <b id="env"></b></p></header>
+<main>
+<p id="pesan" role="status"></p>
+<section id="kendaraan"></section>
+<section id="servis"></section>
+<section id="jadwal"></section>
+</main>
+<script src="config/config.development.js"></script>
+<script src="config/config.testing.js"></script>
+<script src="config/config.production.js"></script>
+<script src="js/app.js"></script>
+<script src="js/kendaraan.js"></script>
+<script src="js/servis.js"></script>
+<script src="js/jadwal.js"></script>
+<script>App.mulai();</script>
+</body>
+</html>
