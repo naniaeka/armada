@@ -3,7 +3,7 @@ function mulaiServis(data, { kendaraanId, tanggal, keluhan }) {
   if (!k || !tanggal || !keluhan.trim()) throw new Error('Lengkapi data servis.');
   if (k.status === 'Sedang Servis') throw new Error('Kendaraan ini masih dalam proses servis.');
   const s = { id: 'S' + Date.now() + data.servis.length, kendaraanId, tanggal, keluhan: keluhan.trim(), status: 'Proses' };
-  data.servis.push(s);
+  data.servis = [s];
   k.status = 'Sedang Servis';
   return s;
 }
