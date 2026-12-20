@@ -1,0 +1,10 @@
+# Rahasia dan pengaturan lokal
+.env
+.env.*
+config/*.local.js
+# Berkas sistem, editor, dan log
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
