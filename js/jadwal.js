@@ -5,7 +5,7 @@ function tambahBulan(tanggal, n) {
 }
 
 function hitungJadwal(servis) {
-  return { tanggal: tambahBulan(servis.tanggalSelesai, 6) };
+  return { tanggal: tambahBulan(servis.tanggalSelesai, 3) };
 }
 
 // Jadwal diambil dari servis selesai yang paling baru tiap kendaraan.
